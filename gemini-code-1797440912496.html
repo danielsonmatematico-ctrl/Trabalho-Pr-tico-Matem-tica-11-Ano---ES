@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabalho Prático – Matemática (11.º Ano)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    .student-info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 14px;
+    }
+    .student-info label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .student-info input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .q-header {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .q-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .q-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .q-figure {
+      flex: 0 0 210px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .q-text {
+      margin-bottom: 12px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .option-label:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .option-label.locked {
+      cursor: default;
+      opacity: 0.85;
+    }
+    .option-label.locked:hover {
+      background: #fff;
+      border-color: var(--border);
+    }
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin: 26px 0;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #btn-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+    #btn-reset {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    #result-box {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 32px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    #result-box h2 {
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .score-item {
+      background: var(--primary-light);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .score-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .score-item strong {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .notice-locked {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 680px) {
+      .student-info, .score-grid { grid-template-columns: 1fr; }
+      .q-split { flex-direction: column-reverse; }
+      .q-figure { flex: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trabalho Prático – Matemática (11.º Ano)</h1>
+      <p>Agrupamento I – Escola Secundária da Boa Vista &bull; 12 Questões de Escolha Múltipla &bull; Correção Automática</p>
+    </header>
+
+    <div class="student-info">
+      <div>
+        <label for="nome">Nome Completo do Aluno</label>
+        <input type="text" id="nome" placeholder="Escreve o teu nome completo" />
+      </div>
+      <div>
+        <label for="numero">N.º</label>
+        <input type="text" id="numero" placeholder="Ex.: 14" />
+      </div>
+      <div>
+        <label for="turma">Turma</label>
+        <input type="text" id="turma" placeholder="Ex.: 11.º ES" />
+      </div>
+    </div>
+
+    <form id="quiz-form">
+      <div class="section-title">Parte I – Ângulos Orientados, Polígonos Regulares e Quadrantes</div>
+
+      <!-- Q1 -->
+      <div class="question-card" id="card-q1">
+        <div class="q-header">Questão 1</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Na figura está representado um hexágono regular inscrito numa circunferência de centro <em>O</em>. Qual é o lado extremidade do ângulo orientado que tem como lado origem a semirreta <strong>ȮA</strong> e amplitude <strong>1140°</strong>?
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q1" value="a" /> a) ȮF</label>
+              <label class="option-label"><input type="radio" name="q1" value="b" /> b) ȮB</label>
+              <label class="option-label"><input type="radio" name="q1" value="c" /> c) ȮC</label>
+              <label class="option-label"><input type="radio" name="q1" value="d" /> d) ȮE</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q1"></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="card-q2">
+        <div class="q-header">Questão 2</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Na figura está representado um eneágono regular inscrito numa circunferência de centro <em>O</em>. Indica o lado extremidade do ângulo orientado que tem como lado origem a semirreta <strong>ȮI</strong> e amplitude <strong>+40°</strong>:
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q2" value="a" /> a) ȮH</label>
+              <label class="option-label"><input type="radio" name="q2" value="b" /> b) ȮA</label>
+              <label class="option-label"><input type="radio" name="q2" value="c" /> c) ȮB</label>
+              <label class="option-label"><input type="radio" name="q2" value="d" /> d) ȮI</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q2"></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="card-q3">
+        <div class="q-header">Questão 3</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Considerando o mesmo eneágono regular inscrito na circunferência de centro <em>O</em>, indica o lado extremidade do ângulo orientado que tem como lado origem a semirreta <strong>ȮI</strong> e amplitude <strong>&minus;200°</strong>:
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q3" value="a" /> a) ȮD</label>
+              <label class="option-label"><input type="radio" name="q3" value="b" /> b) ȮE</label>
+              <label class="option-label"><input type="radio" name="q3" value="c" /> c) ȮC</label>
+              <label class="option-label"><input type="radio" name="q3" value="d" /> d) ȮF</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q3"></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="card-q4">
+        <div class="q-header">Questão 4</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Observando o eneágono regular representado ao lado, indica as amplitudes (no sentido positivo e no sentido negativo, respetivamente) de dois ângulos orientados com lado origem <strong>ȮA</strong> e lado extremidade <strong>ȮC</strong>:
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q4" value="a" /> a) +80° e &minus;280°</label>
+              <label class="option-label"><input type="radio" name="q4" value="b" /> b) +40° e &minus;320°</label>
+              <label class="option-label"><input type="radio" name="q4" value="c" /> c) +120° e &minus;240°</label>
+              <label class="option-label"><input type="radio" name="q4" value="d" /> d) +280° e &minus;80°</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q4"></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="card-q5">
+        <div class="q-header">Questão 5</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Na figura está representado um polígono regular (dodecágono) com 12 lados iguais. Considerando a semirreta <strong>ȮB</strong> como lado origem, determina o lado extremidade do ângulo generalizado de amplitude <strong>&minus;780°</strong>:
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q5" value="a" /> a) ȮD</label>
+              <label class="option-label"><input type="radio" name="q5" value="b" /> b) ȮM</label>
+              <label class="option-label"><input type="radio" name="q5" value="c" /> c) ȮL</label>
+              <label class="option-label"><input type="radio" name="q5" value="d" /> d) ȮA</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q5"></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="card-q6">
+        <div class="q-header">Questão 6</div>
+        <div class="q-text">
+          Indica a que quadrante pertence o ângulo orientado de amplitude &alpha;, em graus, sabendo que:<br />
+          <strong>sen(&alpha;) &times; cos(&alpha;) &lt; 0 &nbsp;&and;&nbsp; &alpha; &isin; ]180°, 360°[</strong>
+        </div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q6" value="a" /> a) 1.º Quadrante</label>
+          <label class="option-label"><input type="radio" name="q6" value="b" /> b) 2.º Quadrante</label>
+          <label class="option-label"><input type="radio" name="q6" value="c" /> c) 3.º Quadrante</label>
+          <label class="option-label"><input type="radio" name="q6" value="d" /> d) 4.º Quadrante</label>
+        </div>
+      </div>
+
+      <div class="section-title">Parte II – Razões Trigonométricas, Triângulos e Distância numa Circunferência</div>
+
+      <!-- Q7 -->
+      <div class="question-card" id="card-q7">
+        <div class="q-header">Questão 7</div>
+        <div class="q-text">
+          O valor exato da expressão <strong>cos(&minus;765°)</strong> é:
+        </div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q7" value="a" /> a) &radic;2 / 2</label>
+          <label class="option-label"><input type="radio" name="q7" value="b" /> b) 1</label>
+          <label class="option-label"><input type="radio" name="q7" value="c" /> c) &minus;1</label>
+          <label class="option-label"><input type="radio" name="q7" value="d" /> d) &minus;&radic;2 / 2</label>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-card" id="card-q8">
+        <div class="q-header">Questão 8</div>
+        <div class="q-text">
+          Qual é o valor exato da expressão <strong>2 sen(315°) &minus; cos(225°)</strong>?
+        </div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q8" value="a" /> a) 0</label>
+          <label class="option-label"><input type="radio" name="q8" value="b" /> b) &minus;&radic;2 / 2</label>
+          <label class="option-label"><input type="radio" name="q8" value="c" /> c) &minus;3&radic;2 / 2</label>
+          <label class="option-label"><input type="radio" name="q8" value="d" /> d) &radic;2 / 2</label>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-card" id="card-q9">
+        <div class="q-header">Questão 9</div>
+        <div class="q-text">
+          Calcula o valor numérico da expressão <strong>2 sen(&minus;180°) &minus; 2 cos(420°) + 3 sen(510°)</strong>:
+        </div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q9" value="a" /> a) 1/2</label>
+          <label class="option-label"><input type="radio" name="q9" value="b" /> b) &minus;5/2</label>
+          <label class="option-label"><input type="radio" name="q9" value="c" /> c) 5/2</label>
+          <label class="option-label"><input type="radio" name="q9" value="d" /> d) 1</label>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-card" id="card-q10">
+        <div class="q-header">Questão 10</div>
+        <div class="q-text">
+          Sabendo que <strong>tg(&alpha;) = 3</strong> e que &alpha; pertence ao <strong>3.º Quadrante</strong>, qual é o valor de <strong>sen(&alpha;)</strong> arredondado às centésimas?
+        </div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q10" value="a" /> a) 0,95</label>
+          <label class="option-label"><input type="radio" name="q10" value="b" /> b) &minus;0,95</label>
+          <label class="option-label"><input type="radio" name="q10" value="c" /> c) &minus;0,32</label>
+          <label class="option-label"><input type="radio" name="q10" value="d" /> d) 0,32</label>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question-card" id="card-q11">
+        <div class="q-header">Questão 11</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Num triângulo retângulo <em>[ABC]</em>, reto em <em>C</em>, sabe-se que o ângulo <em>BÂC</em> = 30° e o cateto <em>BC</em> = 4&radic;3. Qual é a medida do lado <strong>[AC]</strong>?
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q11" value="a" /> a) 8&radic;3</label>
+              <label class="option-label"><input type="radio" name="q11" value="b" /> b) 12</label>
+              <label class="option-label"><input type="radio" name="q11" value="c" /> c) 4</label>
+              <label class="option-label"><input type="radio" name="q11" value="d" /> d) 6&radic;3</label>
+            </div>
+          </div>
+          <div class="q-figure">
+            <svg width="190" height="115" viewBox="0 0 240 130">
+              <polygon points="25,105 195,105 195,20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" />
+              <polyline points="181,105 181,91 195,91" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="11" y="110" font-size="14" font-weight="bold" fill="#1e293b">A</text>
+              <text x="201" y="24" font-size="14" font-weight="bold" fill="#1e293b">B</text>
+              <text x="201" y="110" font-size="14" font-weight="bold" fill="#1e293b">C</text>
+              <text x="58" y="98" font-size="13" fill="#1e3a8a">30°</text>
+              <text x="203" y="66" font-size="13" fill="#1e293b">4√3</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question-card" id="card-q12">
+        <div class="q-header">Questão 12</div>
+        <div class="q-split">
+          <div class="q-main">
+            <div class="q-text">
+              Considera a circunferência de centro em <em>O</em> e raio <strong>10 cm</strong>. Se o ângulo ao centro <em>AÔB</em> = <strong>125°</strong>, qual é a distância entre os pontos <em>A</em> e <em>B</em> (arredondada às centésimas, utilizando cos(125°) &approx; &minus;0,57 nos cálculos intermediários)?
+            </div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q12" value="a" /> a) 14,14 cm</label>
+              <label class="option-label"><input type="radio" name="q12" value="b" /> b) 17,72 cm</label>
+              <label class="option-label"><input type="radio" name="q12" value="c" /> c) 19,32 cm</label>
+              <label class="option-label"><input type="radio" name="q12" value="d" /> d) 15,65 cm</label>
+            </div>
+          </div>
+          <div class="q-figure" id="fig-q12"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-submit" onclick="corrigirTeste()">Finalizar e Ver Resultado</button>
+        <button type="button" id="btn-reset" onclick="reiniciarTeste()">Limpar Respostas</button>
+      </div>
+    </form>
+
+    <div id="result-box">
+      <h2>Resultado Final do Trabalho Prático</h2>
+      <p id="student-summary"></p>
+      <div class="score-grid">
+        <div class="score-item">
+          <span>Respostas Certas</span>
+          <strong id="res-acertos">0 / 12</strong>
+        </div>
+        <div class="score-item">
+          <span>Percentagem</span>
+          <strong id="res-percent">0%</strong>
+        </div>
+        <div class="score-item">
+          <span>Nota (0 a 20 valores)</span>
+          <strong id="res-nota">0,0 val.</strong>
+        </div>
+      </div>
+
+      <p class="notice-locked">As respostas foram submetidas e bloqueadas. Para realizar uma nova tentativa, clica em "Limpar Respostas".</p>
+    </div>
+  </div>
+
+  <script>
+    // Opcional: substitui pela URL do teu Web App do Google Apps Script para receber os dados numa planilha.
+    const WEBHOOK_URL = "";
+
+    const inicioTesteIso = new Date().toISOString();
+    let testeSubmetido = false;
+    let totalSaidasJanela = 0;
+    let totalTentativasPesquisa = 0;
+    let historicoEventos = [];
+    let ultimoBlurTimestamp = 0;
+
+    function registarOcorrencia(categoria, detalhe, contarSaida = false, contarPesquisa = false) {
+      if (testeSubmetido) return;
+
+      if (contarSaida) totalSaidasJanela++;
+      if (contarPesquisa) totalTentativasPesquisa++;
+
+      const agora = new Date();
+      const horaFormatada = agora.toLocaleTimeString("pt-PT");
+      const entrada = `[${horaFormatada}] (${categoria}) ${detalhe}`;
+      historicoEventos.push(entrada);
+    }
+
+    // 1. Deteta troca de aba, minimizar ou mudança de aplicação
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !testeSubmetido) {
+        ultimoBlurTimestamp = Date.now();
+        registarOcorrencia("SAÍDA DE ABA/JANELA", "A aba do teste ficou oculta ou foi minimizada.", true, false);
+      }
+    });
+
+    // 2. Deteta perda de foco da janela (ex.: ecrã dividido ou clique noutra janela)
+    window.addEventListener("blur", function () {
+      if (testeSubmetido || document.hidden) return;
+      const agoraMs = Date.now();
+      if (agoraMs - ultimoBlurTimestamp < 400) return;
+      ultimoBlurTimestamp = agoraMs;
+      registarOcorrencia("PERDA DE FOCO", "A janela do teste perdeu o foco (possível outra janela ativa).", true, false);
+    });
+
+    // 3. Deteta saída do modo de ecrã inteiro
+    document.addEventListener("fullscreenchange", function () {
+      if (testeSubmetido) return;
+      if (!document.fullscreenElement) {
+        registarOcorrencia("ECRÃ INTEIRO", "O modo de ecrã inteiro foi fechado.", true, false);
+      }
+    });
+
+    // 4. Bloqueia e regista tentativas de pesquisa na própria página (Ctrl+F / Cmd+F), cópia e atalhos
+    document.addEventListener("keydown", function (e) {
+      if (testeSubmetido) return;
+      const tecla = e.key.toLowerCase();
+      const atalhoMod = e.ctrlKey || e.metaKey;
+
+      if (atalhoMod && tecla === "f") {
+        e.preventDefault();
+        registarOcorrencia("PESQUISA NA PÁGINA", "Tentativa de usar Ctrl/Cmd + F na janela aberta.", false, true);
+        return;
+      }
+
+      if (atalhoMod && ["c", "v", "u", "s", "p"].includes(tecla)) {
+        e.preventDefault();
+        registarOcorrencia("ATALHO BLOQUEADO", `Tentativa de atalho ${e.metaKey ? "Cmd" : "Ctrl"}+${tecla.toUpperCase()}.`, false, true);
+        return;
+      }
+
+      if (e.key === "F12" || (atalhoMod && e.shiftKey && ["i", "j", "c"].includes(tecla))) {
+        e.preventDefault();
+        registarOcorrencia("FERRAMENTAS DEV", "Tentativa de abrir ferramentas de inspeção.", false, true);
+      }
+    });
+
+    // 5. Bloqueia menu de contexto (botão direito)
+    document.addEventListener("contextmenu", function (e) {
+      if (testeSubmetido) return;
+      e.preventDefault();
+      registarOcorrencia("MENU CONTEXTO", "Clique com o botão direito bloqueado.", false, true);
+    });
+
+    function desenharPoligono(containerId, vertices, startAngleDeg, strokeColor, fillColor, drawRadii) {
+      const n = vertices.length;
+      const cx = 100, cy = 100, r = 68, rLabel = 85;
+      const step = 360 / n;
+      let pts = [];
+      let elements = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#475569" stroke-width="1.6" />`;
+
+      for (let i = 0; i < n; i++) {
+        const angRad = ((startAngleDeg + i * step) * Math.PI) / 180;
+        const x = cx + r * Math.cos(angRad);
+        const y = cy - r * Math.sin(angRad);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      elements += `<polygon points="${pts.join(" ")}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2" />`;
+
+      for (let i = 0; i < n; i++) {
+        const angRad = ((startAngleDeg + i * step) * Math.PI) / 180;
+        const x = cx + r * Math.cos(angRad);
+        const y = cy - r * Math.sin(angRad);
+        const lx = cx + rLabel * Math.cos(angRad);
+        const ly = cy - rLabel * Math.sin(angRad);
+
+        if (drawRadii) {
+          elements += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#334155" stroke-width="1.2" />`;
+        } else {
+          elements += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#334155" />`;
+        }
+
+        elements += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="bold" fill="#1e293b">${vertices[i]}</text>`;
+      }
+
+      elements += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="#1e293b" />`;
+      elements += `<text x="${cx - 10}" y="${cy + 12}" font-size="12" font-weight="bold" fill="#1e293b">O</text>`;
+
+      document.getElementById(containerId).innerHTML =
+        `<svg width="190" height="190" viewBox="0 0 200 200">${elements}</svg>`;
+    }
+
+    function desenharCircunferencia125() {
+      const cx = 100, cy = 100, r = 68;
+      const angA = (30 * Math.PI) / 180;
+      const angB = (-95 * Math.PI) / 180;
+      const ax = cx + r * Math.cos(angA), ay = cy - r * Math.sin(angA);
+      const bx = cx + r * Math.cos(angB), by = cy - r * Math.sin(angB);
+
+      const rArc = 22;
+      const sx1 = cx + rArc * Math.cos(angA), sy1 = cy - rArc * Math.sin(angA);
+      const sx2 = cx + rArc * Math.cos(angB), sy2 = cy - rArc * Math.sin(angB);
+
+      const svg = `
+        <svg width="190" height="190" viewBox="0 0 200 200">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0284c7" stroke-width="1.8" />
+          <line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#1e293b" stroke-width="1.8" />
+          <line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#1e293b" stroke-width="1.8" />
+          <path d="M ${sx1.toFixed(1)} ${sy1.toFixed(1)} A ${rArc} ${rArc} 0 0 1 ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${cy}" r="3.2" fill="#1e293b" />
+          <text x="${cx - 14}" y="${cy - 4}" font-size="13" font-style="italic" font-weight="bold" fill="#1e293b">O</text>
+          <text x="${ax + 7}" y="${ay - 3}" font-size="13" font-style="italic" font-weight="bold" fill="#1e293b">A</text>
+          <text x="${bx - 8}" y="${by + 15}" font-size="13" font-style="italic" font-weight="bold" fill="#1e293b">B</text>
+          <text x="${cx + 22}" y="${cy + 28}" font-size="12" fill="#1e293b">125°</text>
+        </svg>`;
+      document.getElementById("fig-q12").innerHTML = svg;
+    }
+
+    desenharPoligono("fig-q1", ["A", "B", "C", "D", "E", "F"], 240, "#7e22ce", "rgba(126, 34, 206, 0.08)", false);
+
+    const eneagonoVertices = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+    desenharPoligono("fig-q2", eneagonoVertices, 10, "#9a3412", "rgba(154, 52, 18, 0.09)", false);
+    desenharPoligono("fig-q3", eneagonoVertices, 10, "#9a3412", "rgba(154, 52, 18, 0.09)", false);
+    desenharPoligono("fig-q4", eneagonoVertices, 10, "#9a3412", "rgba(154, 52, 18, 0.09)", false);
+
+    const dodecagonoVertices = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "L", "M"];
+    desenharPoligono("fig-q5", dodecagonoVertices, 0, "#1e293b", "#ffffff", true);
+
+    desenharCircunferencia125();
+
+    const gabarito = {
+      q1: "b",
+      q2: "b",
+      q3: "a",
+      q4: "a",
+      q5: "b",
+      q6: "d",
+      q7: "a",
+      q8: "b",
+      q9: "a",
+      q10: "b",
+      q11: "b",
+      q12: "b"
+    };
+
+    async function enviarParaWebhook(payload) {
+      if (!WEBHOOK_URL) return;
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        // Falha silenciosa para não expor detalhes ao aluno
+      }
+    }
+
+    function corrigirTeste() {
+      let acertos = 0;
+      const total = Object.keys(gabarito).length;
+      const respostasAluno = {};
+
+      for (const [q, respCerta] of Object.entries(gabarito)) {
+        const selecionada = document.querySelector(`input[name="${q}"]:checked`);
+        respostasAluno[q] = selecionada ? selecionada.value : null;
+        if (selecionada && selecionada.value === respCerta) {
+          acertos++;
+        }
+      }
+
+      testeSubmetido = true;
+
+      document.querySelectorAll('#quiz-form input[type="radio"]').forEach(radio => {
+        radio.disabled = true;
+      });
+      document.querySelectorAll('.option-label').forEach(label => {
+        label.classList.add('locked');
+      });
+      document.getElementById("btn-submit").disabled = true;
+
+      const nome = document.getElementById("nome").value.trim() || "Aluno(a)";
+      const numero = document.getElementById("numero").value.trim();
+      const turma = document.getElementById("turma").value.trim();
+      const percent = Math.round((acertos / total) * 100);
+      const nota = ((acertos / total) * 20).toFixed(1).replace(".", ",");
+
+      let ident = `<strong>${nome}</strong>`;
+      if (numero) ident += ` &bull; N.º ${numero}`;
+      if (turma) ident += ` &bull; Turma: ${turma}`;
+
+      document.getElementById("student-summary").innerHTML = ident;
+      document.getElementById("res-acertos").textContent = `${acertos} / ${total}`;
+      document.getElementById("res-percent").textContent = `${percent}%`;
+      document.getElementById("res-nota").textContent = `${nota} val.`;
+
+      enviarParaWebhook({
+        inicioTeste: inicioTesteIso,
+        submetidoEm: new Date().toISOString(),
+        aluno: { nome, numero, turma },
+        acertos,
+        total,
+        percentagem: percent,
+        nota20: nota,
+        totalSaidasJanela,
+        totalTentativasPesquisa,
+        respostas: respostasAluno,
+        historicoEventos
+      });
+
+      const resultBox = document.getElementById("result-box");
+      resultBox.style.display = "block";
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function reiniciarTeste() {
+      if (!testeSubmetido) {
+        registarOcorrencia("REINÍCIO", "O aluno clicou em 'Limpar Respostas' antes de submeter.", false, false);
+      }
+      testeSubmetido = false;
+      document.getElementById("quiz-form").reset();
+      document.getElementById("result-box").style.display = "none";
+
+      document.querySelectorAll('#quiz-form input[type="radio"]').forEach(radio => {
+        radio.disabled = false;
+      });
+      document.querySelectorAll('.option-label').forEach(label => {
+        label.classList.remove('locked');
+      });
+      document.getElementById("btn-submit").disabled = false;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
+```[cite: 1]
+
+<FollowUp label="Queres configurar o envio automático para uma folha de cálculo do Google?" query="Queres que eu gere o código do Google Apps Script para receber estes dados e ocorrências numa folha de cálculo?"/>
